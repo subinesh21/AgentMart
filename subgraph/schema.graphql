@@ -1,0 +1,47 @@
+type AgentPurchase @entity {
+  id: ID!
+  buyer: Bytes! # address
+  agentId: BigInt!
+  amount: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type AgentStats @entity {
+  id: ID! # agentId
+  agentId: BigInt!
+  totalPurchases: BigInt!
+  totalRevenue: BigInt!
+  uniqueBuyers: BigInt!
+  firstPurchaseTimestamp: BigInt
+  lastPurchaseTimestamp: BigInt
+}
+
+type BuyerStats @entity {
+  id: ID! # buyer address
+  buyer: Bytes!
+  totalPurchases: BigInt!
+  totalSpent: BigInt!
+  agentsPurchased: [BigInt!]!
+  firstPurchaseTimestamp: BigInt
+  lastPurchaseTimestamp: BigInt
+}
+
+type GlobalStats @entity {
+  id: ID! # singleton - always "global"
+  totalPurchases: BigInt!
+  totalRevenue: BigInt!
+  uniqueBuyers: BigInt!
+  uniqueAgents: BigInt!
+}
+
+type PriceUpdate @entity {
+  id: ID!
+  agentId: BigInt!
+  oldPrice: BigInt!
+  newPrice: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}

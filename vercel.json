@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build:frontend",
+  "outputDirectory": "frontend/dist",
+  "installCommand": "npm run install:all",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "env": {
+    "VITE_ALCHEMY_API_KEY": "@alchemy_api_key",
+    "VITE_CONTRACT_ADDRESS": "@contract_address",
+    "VITE_NETWORK": "@network",
+    "VITE_API_URL": "@api_url",
+    "VITE_SOCKET_URL": "@socket_url",
+    "VITE_WALLETCONNECT_PROJECT_ID": "@walletconnect_project_id"
+  }
+}

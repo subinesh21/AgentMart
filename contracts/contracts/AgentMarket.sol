@@ -1,8 +1,8 @@
-
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 contract AgentMarket is Ownable, ReentrancyGuard {
     
@@ -33,6 +33,7 @@ contract AgentMarket is Ownable, ReentrancyGuard {
     uint256 public platformFeePercent = 5;
 
     constructor() Ownable(msg.sender) {
+        // msg.sender is passed as the initial owner
     }
 
     function registerAgent(uint256 agentId, uint256 price) external onlyOwner {
